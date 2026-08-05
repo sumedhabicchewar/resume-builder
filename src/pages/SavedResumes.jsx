@@ -18,8 +18,7 @@ function SavedResumes() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/resumes",
-        {
+"https://resume-builder-production-6bc9.up.railway.app/api/resumes",        {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -51,8 +50,7 @@ function SavedResumes() {
 
 
       await axios.delete(
-        `http://localhost:5000/api/resumes/${id}`,
-        {
+`https://resume-builder-production-6bc9.up.railway.app/api/resumes/${id}`,        {
           headers: {
             Authorization: `Bearer ${token}`,
           },

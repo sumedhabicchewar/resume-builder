@@ -14,8 +14,7 @@ function Register() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        {
+"https://resume-builder-production-6bc9.up.railway.app/api/auth/register",        {
           name,
           email,
           password,

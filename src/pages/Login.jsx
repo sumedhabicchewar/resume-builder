@@ -13,7 +13,7 @@ function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
+      "https://resume-builder-production-6bc9.up.railway.app/api/auth/login",
         {
           email,
           password,

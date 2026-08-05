@@ -210,8 +210,8 @@ const saveResume = async () => {
 
     if (editId) {
       response = await axios.put(
-        `http://localhost:5000/api/resumes/${editId}`,
-        resumeData,
+        `https://resume-builder-production-6bc9.up.railway.app/api/resumes/${editId}`,
+resumeData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -220,8 +220,8 @@ const saveResume = async () => {
       );
     } else {
       response = await axios.post(
-        "http://localhost:5000/api/resumes",
-        resumeData,
+      "https://resume-builder-production-6bc9.up.railway.app/api/resumes",
+resumeData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
