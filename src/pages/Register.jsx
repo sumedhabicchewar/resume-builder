@@ -14,7 +14,8 @@ function Register() {
 
     try {
       const res = await axios.post(
-"https://resume-builder-production-6bc9.up.railway.app/api/auth/register",        {
+        "https://resume-builder-production-6bc9.up.railway.app/api/auth/register",
+        {
           name,
           email,
           password,
@@ -24,13 +25,14 @@ function Register() {
       alert(res.data.message);
 
       navigate("/login");
-    } catch (error) {
-  console.log("Full Error:", error);
-  console.log("Status:", error.response?.status);
-  console.log("Data:", error.response?.data);
 
-  alert(error.response?.data?.message || "Registration Failed");
-}
+    } catch (error) {
+      console.log("Full Error:", error);
+      console.log("Status:", error.response?.status);
+      console.log("Data:", error.response?.data);
+
+      alert(error.response?.data?.message || "Registration Failed");
+    }
   };
 
   return (
@@ -68,6 +70,7 @@ function Register() {
           />
 
           <button
+            type="submit"
             className="w-full bg-blue-600 text-white rounded-lg py-3 hover:bg-blue-700"
           >
             Register

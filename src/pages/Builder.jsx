@@ -211,7 +211,7 @@ const saveResume = async () => {
     if (editId) {
       response = await axios.put(
         `https://resume-builder-production-6bc9.up.railway.app/api/resumes/${editId}`,
-resumeData,
+        resumeData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -220,8 +220,8 @@ resumeData,
       );
     } else {
       response = await axios.post(
-      "https://resume-builder-production-6bc9.up.railway.app/api/resumes",
-resumeData,
+        "https://resume-builder-production-6bc9.up.railway.app/api/resumes",
+        resumeData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -232,6 +232,7 @@ resumeData,
 
     console.log(response.data);
     alert("Resume Saved Successfully");
+
   } catch (error) {
     console.log("FULL ERROR:", error);
     alert(error.response?.data?.message || "Something went wrong");

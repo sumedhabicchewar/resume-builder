@@ -18,12 +18,13 @@ function SavedResumes() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-"https://resume-builder-production-6bc9.up.railway.app/api/resumes",        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+  "https://resume-builder-production-6bc9.up.railway.app/api/resumes",
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
       setResumes(response.data);
 
@@ -49,13 +50,14 @@ function SavedResumes() {
       const token = localStorage.getItem("token");
 
 
-      await axios.delete(
-`https://resume-builder-production-6bc9.up.railway.app/api/resumes/${id}`,        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+     await axios.delete(
+  `https://resume-builder-production-6bc9.up.railway.app/api/resumes/${id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
 
 
       fetchResumes();

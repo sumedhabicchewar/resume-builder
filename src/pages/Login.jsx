@@ -13,7 +13,7 @@ function Login() {
 
     try {
       const res = await axios.post(
-      "https://resume-builder-production-6bc9.up.railway.app/api/auth/login",
+        "https://resume-builder-production-6bc9.up.railway.app/api/auth/login",
         {
           email,
           password,
@@ -29,13 +29,14 @@ function Login() {
       alert(res.data.message);
 
       navigate("/builder");
-    } catch (error) {
-  console.log("Full Error:", error);
-  console.log("Status:", error.response?.status);
-  console.log("Data:", error.response?.data);
 
-  alert(error.response?.data?.message || "Login Failed");
-}
+    } catch (error) {
+      console.log("Full Error:", error);
+      console.log("Status:", error.response?.status);
+      console.log("Data:", error.response?.data);
+
+      alert(error.response?.data?.message || "Login Failed");
+    }
   };
 
   return (
@@ -65,6 +66,7 @@ function Login() {
           />
 
           <button
+            type="submit"
             className="w-full bg-blue-600 text-white rounded-lg py-3 hover:bg-blue-700"
           >
             Login

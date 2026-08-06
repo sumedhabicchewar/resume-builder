@@ -1,6 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
+
+  const navigate = useNavigate();
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/login");
+  };
+
   return (
     <nav className="bg-white shadow-md">
 
@@ -8,9 +18,9 @@ function Navbar() {
 
         <Link
           to="/"
-          className="text-2xl font-bold text-blue-600"
+          className="text-2xl font-medium text-blue-600"
         >
-          ResumeCraft 
+          ResumeCraft
         </Link>
 
 
@@ -38,6 +48,14 @@ function Navbar() {
           >
             Saved Resumes
           </Link>
+
+
+          <button
+            onClick={logout}
+            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition"
+          >
+            Logout
+          </button>
 
         </div>
 
