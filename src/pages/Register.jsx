@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
@@ -14,7 +15,7 @@ function Register() {
 
     try {
       const res = await axios.post(
-        "https://resume-builder-production-6bc9.up.railway.app/api/auth/register",
+        "https://resume-builder-0v8f.onrender.com/api/auth/register",
         {
           name,
           email,
@@ -23,7 +24,6 @@ function Register() {
       );
 
       alert(res.data.message);
-
       navigate("/login");
 
     } catch (error) {
